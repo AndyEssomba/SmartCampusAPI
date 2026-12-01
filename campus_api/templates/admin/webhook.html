@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Test du webhook{% endblock %}
+{% block content %}
+<h1>Test du webhook partenaire</h1>
+<div class="card">
+  <p>URL testée : <code>{{ url }}</code></p>
+  <p>Code HTTP reçu : <strong>{{ status }}</strong></p>
+  <h2>Début de la réponse</h2>
+  <pre class="trace">{{ body }}</pre>
+  <p><a class="btn ghost" href="{{ url_for('web.admin_home') }}">Retour</a></p>
+</div>
+{% endblock %}

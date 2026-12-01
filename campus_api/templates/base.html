@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ prefs.get('langue', 'fr') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CampusAPI{% endblock %} · CampusAPI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-{{ prefs.get('theme', 'clair') }}">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('web.home') }}">Campus<span>API</span></a>
+    <nav class="main">
+      <a href="{{ url_for('web.courses') }}">Catalogue des cours</a>
+      {% if current_user %}
+        <a href="{{ url_for('web.dashboard') }}">Tableau de bord</a>
+        {% if current_user.role == 'student' %}
+          <a href="{{ url_for('web.bulletin', sid=current_user.id) }}">Mon bulletin</a>
+          <a href="{{ url_for('web.my_documents') }}">Mes justificatifs</a>
+        {% elif current_user.role == 'teacher' %}
+          <a href="{{ url_for('web.search') }}">Rechercher un étudiant</a>
+        {% elif current_user.role == 'admin' %}
+          <a href="{{ url_for('web.admin_home') }}">Administration</a>
+          <a href="{{ url_for('web.search') }}">Rechercher un étudiant</a>
+        {% endif %}
+      {% endif %}
+      <a href="{{ url_for('web.preferences') }}">Préférences</a>
+    </nav>
+    <div class="who">
+      {% if current_user %}
+        <span>{{ current_user.name }}</span>
+        <span class="badge">{{ role_labels.get(current_user.role, current_user.role) }}</span>
+        <a href="{{ url_for('web.logout') }}">Déconnexion</a>
+      {% else %}
+        <a class="btn small" href="{{ url_for('web.login') }}">Connexion</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  {% for category, msg in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ category }}">{{ msg }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="bottom">
+  <div class="wrap">CampusAPI · application de TP INF5123 — <strong>volontairement vulnérable</strong>, à lancer uniquement en local.</div>
+</footer>
+</body>
+</html>

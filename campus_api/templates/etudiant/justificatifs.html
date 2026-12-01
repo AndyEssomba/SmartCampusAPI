@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Mes justificatifs{% endblock %}
+{% block content %}
+<h1>Mes justificatifs d'absence</h1>
+<p class="sub">Certificats médicaux, convocations… Formats acceptés : PDF, PNG, JPG.</p>
+<div class="card">
+  <h2>Déposer un justificatif</h2>
+  <form class="inline" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <select name="kind">
+      <option value="justificatif">Justificatif d'absence</option>
+      <option value="certificat">Certificat médical</option>
+      <option value="convocation">Convocation</option>
+    </select>
+    <button class="btn" type="submit">Déposer</button>
+  </form>
+</div>
+<div class="card">
+  <h2>Documents déposés</h2>
+  <table>
+    <tr><th>Fichier</th><th>Type</th><th></th></tr>
+    {% for d in docs %}
+    <tr><td>{{ d.filename }}</td><td>{{ d.kind }}</td>
+        <td><a href="{{ url_for('web.download_document', owner_id=d.owner_id, filename=d.filename) }}">Télécharger</a></td></tr>
+    {% else %}<tr><td colspan="3" class="muted">Aucun document.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

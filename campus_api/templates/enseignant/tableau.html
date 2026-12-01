@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h1>Bonjour {{ current_user.name }}</h1>
+<p class="sub">Vos cours ce semestre.</p>
+<div class="grid">
+  {% for c in courses %}
+  <div class="card">
+    <p><code>{{ c.code }}</code></p>
+    <h2>{{ c.title }}</h2>
+    <p class="muted">{{ c.nb }} étudiant(s) inscrit(s)</p>
+    <a class="btn small" href="{{ url_for('web.course_detail', code=c.code) }}">Notes et appréciations</a>
+  </div>
+  {% else %}<div class="card muted">Aucun cours.</div>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Rechercher un étudiant{% endblock %}
+{% block content %}
+<h1>Rechercher un étudiant</h1>
+<p class="sub">Recherche par nom de famille.</p>
+<div class="card">
+  <form class="inline" method="get">
+    <input type="text" name="nom" value="{{ name }}" placeholder="Nom de famille">
+    <select name="tri">
+      <option value="last_name" {% if sort == 'last_name' %}selected{% endif %}>Trier par nom</option>
+      <option value="first_name" {% if sort == 'first_name' %}selected{% endif %}>Trier par prénom</option>
+      <option value="email" {% if sort == 'email' %}selected{% endif %}>Trier par e-mail</option>
+    </select>
+    <button class="btn" type="submit">Rechercher</button>
+  </form>
+</div>
+{% if rows is not none %}
+<div class="card">
+  <table>
+    <tr><th>Nom</th><th>Prénom</th><th>E-mail</th><th></th></tr>
+    {% for s in rows %}
+    <tr><td>{{ s.last_name }}</td><td>{{ s.first_name }}</td><td>{{ s.email }}</td>
+        <td><a href="{{ url_for('web.bulletin', sid=s.id) }}">Bulletin</a></td></tr>
+    {% else %}<tr><td colspan="4" class="muted">Aucun étudiant trouvé.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

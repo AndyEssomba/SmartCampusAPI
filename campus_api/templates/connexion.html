@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Connexion</h1>
+  <p class="sub">Utilisez votre adresse du campus.</p>
+  <form class="stack" method="post">
+    <label for="email">Adresse e-mail</label>
+    <input type="email" id="email" name="email" value="{{ email or '' }}" required autofocus>
+    <label for="password">Mot de passe</label>
+    <input type="password" id="password" name="password" required>
+    <button class="btn" type="submit">Se connecter</button>
+  </form>
+  <p class="muted" style="margin-top:18px">Pas encore de compte ? <a href="{{ url_for('web.register') }}">Créer un compte étudiant</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+# Les images viennent du registre GitLab de l'école (aucun accès à Docker Hub nécessaire).
+# Le code est monté dans le conteneur : vos modifications sont prises en compte sans reconstruire l'image.
+
+services:
+  db:
+    image: registry.esiea.fr/inf5123-2026/campusapi/postgres:16-alpine
+    environment:
+      POSTGRES_DB: campus
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus -d campus"]
+      interval: 3s
+      retries: 20
+
+  api:
+    image: registry.esiea.fr/inf5123-2026/campusapi/app:2026
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://campus:${DB_PASSWORD}@db:5432/campus
+    ports:
+      - "127.0.0.1:5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/srv
+
+volumes:
+  dbdata:

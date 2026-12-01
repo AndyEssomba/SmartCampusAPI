@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ course.code }}{% endblock %}
+{% block content %}
+<h1><code>{{ course.code }}</code> {{ course.title }}</h1>
+<p class="sub">{{ course.description }}</p>
+<div class="card">
+  <h2>Étudiants inscrits</h2>
+  <table>
+    <tr><th>Étudiant</th><th class="num">Note</th><th>Appréciation</th><th></th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.first_name }} {{ r.last_name }}</td>
+        <td class="num">{{ r.value if r.value is not none else '—' }}</td>
+        <td>{{ r.comment or '' }}</td>
+        <td>{% if r.grade_id %}<a href="{{ url_for('web.edit_grade', gid=r.grade_id) }}">Modifier</a>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>Saisir une note</h2>
+  <form class="stack" method="post" action="{{ url_for('web.add_grade') }}">
+    <input type="hidden" name="course_id" value="{{ course.id }}">
+    <label for="student_id">Étudiant</label>
+    <select id="student_id" name="student_id">
+      {% for r in rows %}<option value="{{ r.id }}">{{ r.first_name }} {{ r.last_name }}</option>{% endfor %}
+    </select>
+    <label for="value">Note (sur 20)</label>
+    <input type="number" id="value" name="value" step="0.5" min="0" max="20" required>
+    <label for="comment">Appréciation</label>
+    <textarea id="comment" name="comment" maxlength="500"></textarea>
+    <button class="btn" type="submit">Enregistrer la note</button>
+  </form>
+</div>
+{% endblock %}

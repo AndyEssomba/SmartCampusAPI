@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Préférences{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Préférences d'affichage</h1>
+  <form class="stack" method="post">
+    <label for="theme">Thème</label>
+    <select id="theme" name="theme">
+      <option value="clair" {% if prefs.get('theme') == 'clair' %}selected{% endif %}>Clair</option>
+      <option value="sombre" {% if prefs.get('theme') == 'sombre' %}selected{% endif %}>Sombre</option>
+    </select>
+    <label for="langue">Langue</label>
+    <select id="langue" name="langue">
+      <option value="fr" {% if prefs.get('langue') == 'fr' %}selected{% endif %}>Français</option>
+      <option value="en" {% if prefs.get('langue') == 'en' %}selected{% endif %}>English</option>
+    </select>
+    <button class="btn" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% endblock %}

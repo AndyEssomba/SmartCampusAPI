@@ -1,0 +1,21 @@
+# Pipeline de sécurité — squelette à compléter.
+# Chaque étape doit faire échouer le pipeline si elle trouve un problème.
+# Les images viennent du registre de l'école (pas de Docker Hub).
+default:
+  image: registry.esiea.fr/inf5123-2026/campusapi/outils:2026
+
+stages: [tests, securite]
+
+tests:
+  stage: tests
+  script:
+    - pip install -r requirements.txt
+    - pytest tests/test_fonctionnel.py
+
+securite:
+  stage: securite
+  script:
+    # TODO 1 : détection de secrets      -> gitleaks detect --source . --no-banner
+    # TODO 2 : analyse statique          -> bandit -r campus_api -ll
+    # TODO 3 : dépendances vulnérables   -> pip-audit -r requirements.txt
+    - echo "À compléter"

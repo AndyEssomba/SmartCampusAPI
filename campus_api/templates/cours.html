@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Catalogue des cours{% endblock %}
+{% block content %}
+<h1>Catalogue des cours</h1>
+<p class="sub">Tous les cours proposés ce semestre.</p>
+<div class="card">
+  <form class="inline" method="get" action="{{ url_for('web.courses') }}">
+    <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un cours (titre ou code)">
+    <button class="btn" type="submit">Rechercher</button>
+  </form>
+</div>
+{% if message %}<div class="flash info">{{ message }}</div>{% endif %}
+{% if courses %}
+<div class="card">
+  <table>
+    <tr><th>Code</th><th>Intitulé</th><th>Responsable</th></tr>
+    {% for c in courses %}
+    <tr><td><code>{{ c.code }}</code></td>
+        <td><strong>{{ c.title }}</strong><br><span class="muted">{{ c.description }}</span></td>
+        <td>{{ c.first_name }} {{ c.last_name }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Bulletin{% endblock %}
+{% block content %}
+<h1>Bulletin de {{ student.first_name }} {{ student.last_name }}</h1>
+<p class="sub">Semestre en cours · {{ student.email }}</p>
+<div class="card">
+  <table>
+    <tr><th>Cours</th><th class="num">Note /20</th><th>Appréciation</th></tr>
+    {% for g in grades %}
+    <tr><td><code>{{ g.course }}</code> {{ g.title }}</td>
+        <td class="num">{{ g.value }}</td>
+        <td>{{ g.comment | safe }}</td></tr>
+    {% else %}
+    <tr><td colspan="3" class="muted">Aucune note pour le moment.</td></tr>
+    {% endfor %}
+  </table>
+  {% if average is not none %}<p style="margin-top:16px">Moyenne générale : <strong>{{ average }}</strong> / 20</p>{% endif %}
+</div>
+{% endblock %}

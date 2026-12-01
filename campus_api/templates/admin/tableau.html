@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Administration{% endblock %}
+{% block content %}
+<h1>Administration</h1>
+<p class="sub">Comptes, archives pour les jurys et partenaire de stages.</p>
+<div class="grid">
+  <div class="card">
+    <h2>Archiver les justificatifs</h2>
+    <p class="muted">Génère une archive des justificatifs pour le jury d'un cours.</p>
+    <form class="stack" method="post" action="{{ url_for('web.admin_archive') }}">
+      <label for="course">Cours</label>
+      <select id="course" name="course">
+        {% for c in courses %}<option value="{{ c.code }}">{{ c.code }} — {{ c.title }}</option>{% endfor %}
+      </select>
+      <button class="btn" type="submit">Générer l'archive</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Partenaire de stages</h2>
+    <p class="muted">Vérifie que l'URL de webhook du partenaire répond.</p>
+    <form class="stack" method="post" action="{{ url_for('web.admin_webhook') }}">
+      <label for="url">URL du webhook</label>
+      <input type="url" id="url" name="url" value="https://hooks.partenaire-stages.fr/ping">
+      <button class="btn" type="submit">Tester</button>
+    </form>
+  </div>
+</div>
+<div class="card">
+  <h2>Comptes ({{ accounts|length }})</h2>
+  <table>
+    <tr><th class="num">id</th><th>Nom</th><th>E-mail</th><th>Rôle</th></tr>
+    {% for a in accounts %}
+    <tr><td class="num">{{ a.id }}</td><td>{{ a.first_name }} {{ a.last_name }}</td><td>{{ a.email }}</td>
+        <td><span class="badge">{{ role_labels.get(a.role, a.role) }}</span></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

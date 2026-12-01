@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h1>Bonjour {{ current_user.name }}</h1>
+<p class="sub">Votre semestre en un coup d'œil.</p>
+<div class="grid">
+  <div class="card">
+    <h2>Mes notes</h2>
+    <table>
+      {% for g in grades %}
+      <tr><td><code>{{ g.course }}</code> {{ g.title }}</td><td class="num"><strong>{{ g.value }}</strong></td></tr>
+      {% else %}<tr><td class="muted">Aucune note.</td></tr>{% endfor %}
+    </table>
+    <p style="margin-top:14px"><a class="btn small" href="{{ url_for('web.bulletin', sid=current_user.id) }}">Voir mon bulletin</a></p>
+  </div>
+  <div class="card">
+    <h2>Mes justificatifs</h2>
+    <p class="stat">{{ docs|length }}</p>
+    <p class="muted">document(s) déposé(s)</p>
+    <p><a class="btn small" href="{{ url_for('web.my_documents') }}">Gérer mes justificatifs</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>L'espace numérique du campus</h1>
+  <p>Notes, bulletins, justificatifs d'absence et gestion des cours, pour les étudiants, les enseignants et la scolarité.</p>
+  <p><a class="btn" href="{{ url_for('web.login') }}">Se connecter</a>
+     <a class="btn ghost" href="{{ url_for('web.courses') }}">Voir le catalogue des cours</a></p>
+</section>
+<div class="grid">
+  <div class="card"><h2>Étudiants</h2><p class="muted">Consultez vos notes et votre bulletin, déposez vos justificatifs d'absence.</p></div>
+  <div class="card"><h2>Enseignants</h2><p class="muted">Saisissez les notes et les appréciations de vos cours, retrouvez vos étudiants.</p></div>
+  <div class="card"><h2>Scolarité</h2><p class="muted">Gérez les comptes, archivez les justificatifs pour les jurys, reliez le partenaire de stages.</p></div>
+</div>
+{% endblock %}
