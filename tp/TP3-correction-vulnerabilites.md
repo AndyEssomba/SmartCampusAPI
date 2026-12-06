@@ -1,6 +1,6 @@
 # TP3 — Correction des vulnérabilités
 
-**Séance B · 2 h 15 · binôme · noté (15 %)**
+**Séance B · 2 h 15 · binôme**
 
 ## Objectif
 
@@ -48,12 +48,3 @@ Sur la branche `tp3`, poussée **à la fin de la séance** :
 
 | Exigence | Fichier et ligne | Vulnérabilité (CWE) | Preuve d'exploitation | Correction | Commit |
 |---|---|---|---|---|---|
-
-## Évaluation (/20)
-
-| Critère | Points |
-|---|---|
-| Suite de tests de l'enseignant (E1 à E10) | 12 |
-| Tests fonctionnels toujours au vert (condition pour obtenir les 12 points) | — |
-| Vos tests de cas d'abus | 3 |
-| Rapport : précision des explications et des preuves | 5 |

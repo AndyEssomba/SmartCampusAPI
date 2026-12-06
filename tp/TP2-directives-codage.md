@@ -1,6 +1,6 @@
 # TP2 — Directives de codage sécurisé
 
-**Séance B · 45 min · binôme · formatif (non noté)**
+**Séance B · 45 min · binôme**
 
 ## Objectif
 

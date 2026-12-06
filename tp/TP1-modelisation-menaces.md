@@ -1,6 +1,6 @@
 # TP1 — Modélisation des menaces
 
-**Séance A · 2 h · binôme · noté (10 %)**
+**Séance A · 2 h · binôme**
 
 ## Objectif
 
@@ -53,12 +53,12 @@ Lisez attentivement la section « Hypothèses et contraintes » : plusieurs phra
 
 Un fichier `tp1/modele-menaces.md` (ou PDF) dans votre dépôt, sur la branche `tp1`, contenant le DFD, le tableau des menaces, les 5 mesures prioritaires et les 3 cas d'abus. À pousser **à la fin de la séance**.
 
-## Barème indicatif (/20)
+## Ce qui est attendu
 
-| Critère | Points |
+| Élément | Attendu |
 |---|---|
-| DFD correct et lisible, frontières justifiées | 5 |
-| Menaces : nombre, couverture STRIDE, précision | 7 |
-| Évaluation du risque cohérente | 3 |
-| Mesures pertinentes et priorisées | 3 |
-| Cas d'abus testables | 2 |
+| DFD | Lisible, flux F1 à F11, au moins 4 frontières de confiance justifiées |
+| Menaces | Au moins 12, les 6 lettres STRIDE, chacune concrète (acteur, action, actif, impact) |
+| Risque | Vraisemblance × impact, justifié en une phrase |
+| Mesures | Une mesure et une décision par menace, top 5 priorisé et justifié |
+| Cas d'abus | 3, chacun avec son critère d'acceptation |

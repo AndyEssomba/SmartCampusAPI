@@ -1,6 +1,6 @@
 # TP5 — Conception d'un système sécurisé
 
-**Séance D · 1 h 30 · binôme · noté (10 %)**
+**Séance D · 1 h 30 · binôme**
 
 ## Objectif
 
@@ -34,13 +34,3 @@ Une start-up française lance **MediRDV**, une plateforme de prise de rendez-vou
 ## Livrable
 
 `tp5/architecture.md` (+ le schéma en image) sur la branche `tp5`, à la fin de la séance.
-
-## Évaluation (/20)
-
-| Critère | Points |
-|---|---|
-| Classification et minimisation des données | 3 |
-| Schéma : zones, frontières, flux, lisibilité | 5 |
-| Pertinence des 10 risques et des mesures | 5 |
-| Qualité des justifications (principes du cours appliqués) | 5 |
-| Lucidité sur le risque résiduel | 2 |

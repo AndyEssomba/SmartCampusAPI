@@ -1,6 +1,6 @@
 # TP4 — Authentification, sessions et contrôle d'accès
 
-**Séance C · 3 h (pause comprise) · binôme · noté (15 %)**
+**Séance C · 3 h (pause comprise) · binôme**
 
 Partez de votre branche `tp3` et créez `tp4` à partir d'elle.
 
@@ -59,12 +59,3 @@ Règles :
 ## Livrables
 
 Branche `tp4` poussée à 2:45 : le code, les tests d'abus et `tp4/reponses.md`.
-
-## Évaluation (/20)
-
-| Critère | Points |
-|---|---|
-| Suite de tests de l'enseignant (parties 1 à 4) | 12 |
-| Tests fonctionnels toujours au vert (condition) | — |
-| Vos tests de cas d'abus | 3 |
-| Réponses aux questions | 5 |
